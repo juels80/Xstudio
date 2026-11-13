@@ -4,7 +4,7 @@
 # version: 2022-07-21
 
 name: "Deploy Now: Orchestration"
-run-name: "Deploy Now: Build Xperience-site · ${{ github.event.head_commit.message || format('Triggered by {0}', github.triggering_actor) }}"
+run-name: "Deploy Now: Build Xstudio · ${{ github.event.head_commit.message || format('Triggered by {0}', github.triggering_actor) }}"
 
 on:
   - push
