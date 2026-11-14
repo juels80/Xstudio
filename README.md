@@ -6,7 +6,7 @@ Plain HTML/CSS/JS — no build step, no dependencies.
 ## Structure
 
 ```
-Xstudio/
+xperience-site/
 ├── index.html        Home
 ├── about.html         About
 ├── services.html      Services & Pricing
