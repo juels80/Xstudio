@@ -1,4 +1,4 @@
-/* Xstudio — slide-in menu behavior. Load with <script src="js/mobile-nav.js" defer></script> */
+/* Xperience Studio — slide-in menu behavior. Load with <script src="js/mobile-nav.js" defer></script> */
 (function () {
   var body = document.body;
   var openBtn = document.getElementById('xpMenuBtn');

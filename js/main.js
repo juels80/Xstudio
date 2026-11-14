@@ -1,4 +1,4 @@
-// Xstudio — shared site behavior
+// Xperience Studio — shared site behavior
 
 document.addEventListener('DOMContentLoaded', function () {
 

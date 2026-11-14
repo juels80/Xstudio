@@ -1,6 +1,6 @@
-# Xstudio
+# Xperience Studio
 
-Marketing site for Xstudio, a web design studio for high-end clients.
+Marketing site for Xperience Studio, a web design studio for high-end clients.
 Plain HTML/CSS/JS — no build step, no dependencies.
 
 ## Structure
