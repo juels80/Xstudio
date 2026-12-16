@@ -1,0 +1,68 @@
+name: Deploy to IONOS (FTPS)
+
+# Uploads the site files to the IONOS web host over FTPS.
+# Required repository secrets (Settings > Secrets and variables > Actions):
+#   FTP_SERVER      host name, e.g. the FTP host shown in your IONOS hosting panel
+#   FTP_USERNAME    FTP user
+#   FTP_PASSWORD    FTP password
+# Optional secret:
+#   FTP_SERVER_DIR  folder on the server that serves the site; must end with "/"
+#                   (defaults to the FTP user's home folder "./")
+
+on:
+  push:
+    branches:
+      - feature/site-media-and-contact
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Dry run: list what would change without uploading"
+        type: boolean
+        default: false
+
+concurrency:
+  group: deploy-ftp
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Upload site files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check FTP secrets are set
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          for v in FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
+            if [ -z "${!v}" ]; then
+              echo "::error::Repository secret $v is not set. Add it under Settings > Secrets and variables > Actions."
+              exit 1
+            fi
+          done
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Publish only the site files (no README, workspace or .github)
+      - name: Collect site files
+        run: |
+          mkdir -p public
+          cp *.html public/
+          cp -r css js images public/
+
+      - name: Upload over FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          local-dir: ./public/
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './' }}
+          dry-run: ${{ inputs.dry_run == true }}
+          log-level: standard
